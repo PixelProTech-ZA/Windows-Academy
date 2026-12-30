@@ -35,11 +35,11 @@ async function send(e){e.preventDefault();const text=$('#q').value.trim();if(!te
 if(!WORKER_URL){chat.push({role:'user',text},{role:'model',text:'The tutor is not connected yet. Deploy worker.js and put its URL in app.js. Lessons work without it.'});$('#q').value='';draw();return write()}
 let code='';try{code=localStorage.pptaCode||''}catch(x){}
 if(!code){code=(prompt('Enter your class code')||'').trim();if(!code)return}
-chat.push({role:'user',text});$('#q').value='';b.disabled=true;draw();
-try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,messages:chat.slice(-12),curriculum:L.map((l,i)=>`Lesson ${i+1}: ${l[0]}`),passed:done.map(i=>i+1)})});
+chat.push({role:'user',text});$('#q').value='';b.disabled=true;draw();$('#log').insertAdjacentHTML('beforeend','<div class="msg">Tutor is thinking…</div>');
+try{const r=await fetch(WORKER_URL,{method:'POST',signal:AbortSignal.timeout(45000),headers:{'Content-Type':'application/json'},body:JSON.stringify({code,messages:chat.slice(-12),curriculum:L.map((l,i)=>`Lesson ${i+1}: ${l[0]}`),passed:done.map(i=>i+1)})});
 const d=await r.json();if(!r.ok){if(r.status===401){code='';try{delete localStorage.pptaCode}catch(x){}}throw Error(d.error)}
 try{localStorage.pptaCode=code}catch(x){}chat.push({role:'model',text:d.reply})}
-catch(x){chat.pop();if($('#q'))$('#q').value=text;draw();$('#log')?.insertAdjacentHTML('beforeend',`<div class="msg">${esc(x.message||'No connection')}. Try sending again.</div>`);b.disabled=false;return}
+catch(x){chat.pop();if($('#q'))$('#q').value=text;draw();$('#log')?.insertAdjacentHTML('beforeend',`<div class="msg">${esc(x.name==='TimeoutError'?'No answer after 45 seconds':x.message||'No connection')}. Try sending again.</div>`);b.disabled=false;return}
 b.disabled=false;draw();write()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('#install').hidden=false});
