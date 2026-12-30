@@ -1,5 +1,5 @@
 // Paste your Cloudflare Worker URL here after deploying worker.js
-const WORKER_URL='';
+const WORKER_URL='https://windows-academy.YOURNAME.workers.dev';
 // [title, lesson text, command, question, options, index of correct option]
 const L=[
 ['Know your Windows version','Instructions differ between versions and editions, so check first. Press Windows+R, type winver and press Enter.','winver\nsysteminfo','Which tool quickly shows your version and build?',['winver','ping','chkdsk'],0],
