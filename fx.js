@@ -34,7 +34,7 @@ document.querySelector('.hand')?.remove();
 const text=el.textContent,done=document.createTextNode(''),tip=document.createElement('span'),rest=document.createElement('span'),hand=document.createElement('div');
 rest.style.visibility='hidden';rest.textContent=text;el.textContent='';el.append(done,tip,rest);
 hand.className='hand';hand.innerHTML=HAND;document.body.append(hand);
-const step=Math.max(.6,text.length/600);let n=0;el.onclick=()=>n=text.length;
+const step=Math.max(4,text.length/120);let n=0;el.onclick=()=>n=text.length;
 (function tick(){if(!el.isConnected)return hand.remove();
 n=Math.min(text.length,n+step);const i=Math.floor(n);done.data=text.slice(0,i);rest.textContent=text.slice(i);
 let r=tip.getBoundingClientRect();if(r.bottom>innerHeight-190){scrollBy(0,r.bottom-innerHeight+190);r=tip.getBoundingClientRect()}

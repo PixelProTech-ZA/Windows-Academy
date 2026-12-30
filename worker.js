@@ -18,7 +18,7 @@ if(!env.CLASS_CODE||code!==env.CLASS_CODE)return out({error:'Wrong class code'},
 const contents=messages.slice(-12).map(m=>({role:m.role==='model'?'model':'user',parts:[{text:String(m.text).slice(0,4000)}]}));
 const body=JSON.stringify({systemInstruction:{parts:[{text:RULES+'\\nCurriculum:\\n'+curriculum.join('\\n')+'\\nPassed lessons: '+passed.join(', ')}]},contents});
 let d={};
-for(const model of [env.GEMINI_MODEL||'gemini-flash-latest','gemini-flash-lite-latest']){
+for(const model of ['gemini-flash-lite-latest','gemini-flash-latest']){
 try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body});
 d=await r.json();if(r.ok||![429,500,503,504].includes(r.status))break}
 catch(e){d={error:{message:'The tutor is busy'}}}}const reply=d.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('');
