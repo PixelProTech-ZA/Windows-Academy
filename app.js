@@ -45,7 +45,7 @@ catch(x){chat.pop();if($('#q'))$('#q').value=text;draw();$('#log')?.insertAdjace
 b.disabled=false;draw();write()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('#install').hidden=false});
-$('#install').onclick=()=>{ev.prompt();$('#install').hidden=true};
+$('#install').onclick=()=>{if(!ev)return;ev.prompt();$('#install').hidden=true};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 document.querySelectorAll('nav button').forEach(b=>b.querySelector('i').innerHTML=ICON[b.dataset.t]);
 go('home');

@@ -42,3 +42,5 @@ button:active{transform:scale(.97)}
 @keyframes flow{to{stroke-dashoffset:-38}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
 .hand{position:fixed;left:0;top:0;z-index:3;pointer-events:none;transform-origin:3px 3px;filter:drop-shadow(0 6px 10px #000a)}
+
+[hidden]{display:none!important}
